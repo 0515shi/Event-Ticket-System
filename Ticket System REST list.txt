@@ -1,0 +1,87 @@
+REST API endpoints (organizer flow)
+
+## Create Event
+POST /api/v1/events
+Request Body: Event 
+
+## List Events
+GET /api/v1/events
+
+## Retrieve Event
+GET /api/v1/events/{event_id}
+
+## Update Event
+PUT /api/v1/events/{event_id}
+
+## Delete Event
+DELETE /api/v1/events/{event_id}
+
+## Validate Ticket
+POST /api/v1/events/{event_id}/ticket-validations
+
+## List Ticket Validation history
+GET /api/v1/events/{event_id}/ticket-validations
+
+## List Ticket Sales
+GET /api/v1/events/{event_id}/tickets
+
+## Retrieve Ticket Sale
+GET /api/v1/events/{event_id}/tickets/tickets/{ticket_id}
+
+## Partial Update Ticket Status
+PATCH /api/v1/events/{event_id}/tickets
+Request Body:
+Partial Event
+
+## List Ticket Type
+GET /api/v1/events.{event_id}/ticket-types
+
+## Retrieve Ticket Type
+GET /api/v1/events/{event_id}/ticket-types/{ticket_type_id}
+
+## Partial Update Ticket Type (Name / Tickets avaliable)
+PATCH GET /api/v1/events/{event_id}/ticket-types/{ticket_type_id}
+Request Body:Partial Ticket Type
+
+## Delete Ticket Type
+DELETE /api/v1/events/{event_id}/ticket-types/{ticket_type_id}
+
+---------------------------------------------------------------------
+REST API endpoints (Attendee flow)
+
+
+## Search Published Events
+GET /api/v1/published-events
+
+## Retrieve Published Event
+GET /api/v1/published-events/{published_event_id}
+
+## Retrieve Published Event Ticket Type
+GET /api/v1/published-events/{published_event_id}
+
+## Purchase Ticket (Template)
+POST /api/v1/published-event/{published_event_id}/ticket-types/{ticket_types_id}
+
+## List Ticket (for users)
+GET /api/v1/tickets
+
+## Retrieve Ticket (for users)
+GET /api/v1/tickets/{ticket_id}
+
+## Retrieve Ticket QR code
+GET /api/v1/tickets/{ticket_id}/qr-codes
+
+---------------------------------------------------------------------
+REST API endpoints (Staff flow)
+
+## List Events
+GET /api/v1/events
+
+## Validate Ticket
+POST /api/v1/events/{event_id}/ticket-validations
+
+## List Ticket Validation history
+GET /api/v1/events/{event_id}/ticket-validations
+
+
+
