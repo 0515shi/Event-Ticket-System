@@ -1,9 +1,7 @@
 package com.ShiMK.tickets.controllers;
 
 import com.ShiMK.tickets.domain.CreateEventByUserReqVo;
-import com.ShiMK.tickets.domain.dtos.CreateEventReqDto;
-import com.ShiMK.tickets.domain.dtos.CreateEventResDto;
-import com.ShiMK.tickets.domain.dtos.ListEventResDto;
+import com.ShiMK.tickets.domain.dtos.*;
 import com.ShiMK.tickets.domain.entities.EventInfo;
 import com.ShiMK.tickets.mappers.EventMapper;
 import com.ShiMK.tickets.services.EventService;
@@ -18,6 +16,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -59,6 +58,22 @@ public class EventController {
         return ResponseEntity.ok(
                 events.map(event -> eventMapper.toListEventResDto(event))
         );
+
+    }
+
+    @GetMapping(value = "/{eventId}")
+    public ResponseEntity<GetEventResDto> getEvent(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable String eventId
+    ){
+        UUID userId = UUID.fromString(jwt.getSubject()); // get organizerId
+        UUID eId = UUID.fromString(eventId);
+        System.out.println(eId); // ok
+
+        return eventService.getEventForOrganizer(eId, userId)
+                .map(eventInfo -> eventMapper.toGetEventResDto(eventInfo))
+                .map(dto -> ResponseEntity.ok(dto))
+                .orElse(ResponseEntity.notFound().build());
 
     }
 

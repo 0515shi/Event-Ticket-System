@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -75,4 +76,9 @@ public class EventServiceImpl implements EventService {
         return eventRepository.findByOrganizerId(organizerId, pageable); //find by organizer id and list it in page format
 
     }
+
+    @Override
+    public Optional<EventInfo> getEventForOrganizer(UUID Id, UUID organizerId){
+        return eventRepository.findByIdAndOrganizerId(Id, organizerId);
+    } // get single event (first event searched)
 }
