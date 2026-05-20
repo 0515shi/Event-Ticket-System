@@ -1,6 +1,8 @@
 package com.ShiMK.tickets.controllers;
 
 import com.ShiMK.tickets.domain.CreateEventByUserReqVo;
+import com.ShiMK.tickets.domain.UpdateEventByUserReqVo;
+import com.ShiMK.tickets.domain.UpdateTicketTypeByUserReqVo;
 import com.ShiMK.tickets.domain.dtos.*;
 import com.ShiMK.tickets.domain.entities.EventInfo;
 import com.ShiMK.tickets.mappers.EventMapper;
@@ -16,8 +18,11 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping(path = "/api/v1/events")
@@ -45,6 +50,7 @@ public class EventController {
         return new ResponseEntity<>(createEventResDto, HttpStatus.CREATED); // return response body of createEventResDto, and a status of 201
     }
 
+    //get all event
     @GetMapping(value = "listEvent")
     public ResponseEntity<Page<ListEventResDto>> listEvent(
             @AuthenticationPrincipal Jwt jwt,
@@ -61,6 +67,7 @@ public class EventController {
 
     }
 
+    //get one event
     @GetMapping(value = "/{eventId}")
     public ResponseEntity<GetEventResDto> getEvent(
             @AuthenticationPrincipal Jwt jwt,
@@ -71,15 +78,48 @@ public class EventController {
         System.out.println(eId); // ok
 
         return eventService.getEventForOrganizer(eId, userId)
-                .map(eventInfo -> eventMapper.toGetEventResDto(eventInfo))
-                .map(dto -> ResponseEntity.ok(dto))
+                .map(eventMapper::toGetEventResDto)
+                .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
 
     }
 
+    @PutMapping(value = "/update/{eventId}")
+    public ResponseEntity<UpdateEventResDto> UpdateEvent(
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody UpdateEventReqDto updateEventReqDto,
+            @PathVariable String eventId
+    ){
+
+        UpdateEventByUserReqVo updateEventByUserReqVo = eventMapper.fromDto(updateEventReqDto); // map to Vo for service layer
+
+        // -----------------------------------------------------------------------------------------
+        //Test
+        List<Integer> taDto = updateEventReqDto.getTicketTypes()
+                        .stream()
+                                .map(UpdateTicketTypeReqDto::getTotalAvailable)
+                                        .collect(Collectors.toList());
+
+        System.out.println(taDto); //null
 
 
 
+        List<Integer> ta = updateEventByUserReqVo.getTicketTypes()
+                .stream()
+                .map(UpdateTicketTypeByUserReqVo::getTotalAvailable)
+                .collect(Collectors.toList());
+
+        System.out.println(ta); //null
+
+        // -----------------------------------------------------------------------------------------
+        UUID userId = UUID.fromString(jwt.getSubject());
+        UUID eId = UUID.fromString(eventId);
+
+        EventInfo updateEvent = eventService.updateEvent(userId, eId, updateEventByUserReqVo);
+        UpdateEventResDto updateEventResDto = eventMapper.toUpdateEventResDto(updateEvent);
+
+        return ResponseEntity.ok(updateEventResDto); // return response body of createEventResDto, and a status of 201
+    }
 
 
 

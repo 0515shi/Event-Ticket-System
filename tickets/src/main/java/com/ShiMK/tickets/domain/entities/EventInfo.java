@@ -66,7 +66,7 @@ public class EventInfo {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updated;
 
-    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TicketType> ticketTypes = new ArrayList<>();
 
 

@@ -1,6 +1,9 @@
 package com.ShiMK.tickets.controllers;
 
 import com.ShiMK.tickets.domain.dtos.ErrorDto;
+import com.ShiMK.tickets.exceptions.EventNotFoundException;
+import com.ShiMK.tickets.exceptions.EventUpdateException;
+import com.ShiMK.tickets.exceptions.TicketTypeNotFoundException;
 import com.ShiMK.tickets.exceptions.UserNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.exception.ConstraintViolationException;
@@ -27,6 +30,44 @@ public class GlobalExceptionHandler{
             return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
         }
     }
+
+    @ExceptionHandler(EventUpdateException.class)
+    public ResponseEntity<ErrorDto> EventUpdateException(
+            EventUpdateException eventUpdateException
+    ){
+        {
+            log.error("Caught event not found exception: ", eventUpdateException);
+            ErrorDto errorDto = new ErrorDto();
+            errorDto.setError("Unable to update event");
+            return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @ExceptionHandler(EventNotFoundException.class)
+    public ResponseEntity<ErrorDto> EventNotFoundException(
+            EventNotFoundException eventNotFoundException
+    ){
+        {
+            log.error("Caught event not found exception: ", eventNotFoundException);
+            ErrorDto errorDto = new ErrorDto();
+            errorDto.setError("Event Not Found");
+            return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @ExceptionHandler(TicketTypeNotFoundException.class)
+    public ResponseEntity<ErrorDto> TicketTypeNotFoundException(
+            TicketTypeNotFoundException ticketTypeNotFoundException
+    ){
+        {
+            log.error("Caught ticket type not found exception: ", ticketTypeNotFoundException);
+            ErrorDto errorDto = new ErrorDto();
+            errorDto.setError("Ticket type Not Found");
+            return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
+        }
+    }
+
+
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorDto> HandleMethodArgumentNotValidException(

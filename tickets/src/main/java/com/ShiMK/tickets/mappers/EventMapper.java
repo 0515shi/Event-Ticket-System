@@ -2,6 +2,8 @@ package com.ShiMK.tickets.mappers;
 
 import com.ShiMK.tickets.domain.CreateEventByUserReqVo;
 import com.ShiMK.tickets.domain.CreateTicketTypeByUserReqVo;
+import com.ShiMK.tickets.domain.UpdateEventByUserReqVo;
+import com.ShiMK.tickets.domain.UpdateTicketTypeByUserReqVo;
 import com.ShiMK.tickets.domain.dtos.*;
 import com.ShiMK.tickets.domain.entities.EventInfo;
 import com.ShiMK.tickets.domain.entities.TicketType;
@@ -29,5 +31,15 @@ public interface EventMapper {
     GetEventResDto toGetEventResDto(EventInfo event);
 
     GetTicketTypeResDto toGetTicketTypeResDto(TicketType ticketType);
+
+    UpdateTicketTypeByUserReqVo fromDto(UpdateTicketTypeReqDto dto);
+
+    @Mapping(target = "ticketTypes", source = "ticketTypes")
+    UpdateEventByUserReqVo fromDto(UpdateEventReqDto dto);
+
+    UpdateTicketTypeResDto toUpdateTicketTypeResDto(TicketType ticketType);
+
+    UpdateEventResDto toUpdateEventResDto(EventInfo event);
+
 
 }
